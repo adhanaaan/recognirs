@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Brain Optimisation Plan | ReCOGnAIze</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Load Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#fffbff",
+                    "surface": "#f7f9fb",
+                    "secondary": "#4648d4",
+                    "inverse-primary": "#bec6e0",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "secondary-fixed": "#e1e0ff",
+                    "background": "#f7f9fb",
+                    "primary-fixed-dim": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "on-error": "#ffffff",
+                    "on-background": "#191c1e",
+                    "tertiary-fixed": "#62fae3",
+                    "primary-fixed": "#dae2fd",
+                    "tertiary-fixed-dim": "#3cddc7",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#009485",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-container": "#00201c",
+                    "primary": "#000000",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-primary-container": "#7c839b",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#07006c",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#00201c",
+                    "tertiary": "#000000",
+                    "surface-tint": "#565e74",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#6063ee",
+                    "on-surface-variant": "#45464d",
+                    "on-secondary": "#ffffff",
+                    "outline": "#76777d",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d8dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-margin": "80px",
+                    "container-padding": "40px",
+                    "inner-padding": "32px",
+                    "unit": "8px",
+                    "card-gap": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "stat-value": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "stat-value": ["32px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f7f9fb; color: #191c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+        /* Notebook Ruled Styling */
+        .notebook-paper {
+            background-image: repeating-linear-gradient(#f7f9fb 0px, #f7f9fb 31px, #e0e3e5 32px);
+            line-height: 32px;
+            padding-top: 8px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .gradient-border-bottom {
+            position: relative;
+        }
+        .gradient-border-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c6c6cd, transparent);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-container-padding py-unit max-w-[1440px] mx-auto">
+<a class="font-display-lg text-headline-md tracking-tighter text-primary" href="index.html">ReCOGnAIze</a>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300 cursor-pointer" href="index.html">Reports</a>
+<span class="font-label-caps text-label-caps text-secondary font-semibold border-b-2 border-secondary cursor-default">Plan</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300 cursor-pointer">Methodology</span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant">
+<div class="text-right hidden sm:block">
+<p class="font-label-caps text-[10px] text-on-surface-variant leading-none">PATIENT</p>
+<p class="font-headline-md text-sm text-primary">Marcus Chen</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern executive male in his 40s, soft directional lighting, neutral grey background, high-end photography style, extremely detailed skin textures and sharp focus on the eyes, conveying calm confidence and intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN5TxWaMi9cXAowYnMvi9VQF9PV8sjKPilePs3mmLwIKN-rc8v6bW1YIyOJdL5oqmMBsEZ4u3BdHaIZnLYEWba1SmDlD1k--u8NAHSX3_88b-8BFuNnUP0ELq7q1kEXFfyFq_VtumvjmzIUiA1qIisK0WUm3pgcHobSK2ONr_THDoiQ5P3uGNTtgfah6T2steqC6Fwtbtq5e7Q6yhCouaLxf_OoQ9xiqHnCFHQA7GF73oN8k8NYHELP8kDVpoXByB662bP1B9v2R_M"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-[1440px] mx-auto min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-screen w-64 sticky top-0 py-inner-padding px-4 gap-unit bg-surface-container-low border-r border-outline-variant/20">
+<div class="mb-10 px-4 pt-2">
+<a class="font-display-lg text-headline-md text-primary" href="index.html">ReCOGnAIze</a>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="summary.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps">Summary</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="tasks.html">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="response.html">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-label-caps text-label-caps">Response</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="mechanics.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">Mechanics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="strategy.html">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-caps text-label-caps">Strategy</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="meaning.html">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-label-caps text-label-caps">Meaning</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-fixed text-on-secondary-fixed rounded-lg px-4 py-3" href="plan.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-caps text-label-caps">Plan</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="tracking.html">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-caps text-label-caps">Tracking</span>
+</a>
+</nav>
+<div class="mt-auto pt-inner-padding border-t border-outline-variant/20">
+<button class="w-full py-3 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+                Schedule Review
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-container-padding py-section-margin max-w-[1040px]">
+<!-- Story Header -->
+<div class="mb-section-margin">
+<span class="font-label-caps text-label-caps text-secondary mb-4 block">CHAPTER 07 / PROTOCOL</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-6">Your Brain Optimisation Plan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Based on your neural density mapping and cognitive latency scores, we have curated a precision-guided protocol designed to enhance your prefrontal cortex efficiency and long-term neuroplasticity.
+            </p>
+</div>
+<!-- Strategy Matrix (Recommendations) -->
+<div class="space-y-card-gap">
+<!-- Sleep Section -->
+<div class="glass-card rounded-lg p-inner-padding shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-col md:flex-row gap-inner-padding">
+<div class="md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">bedtime</span>
+<span class="font-headline-md text-headline-md">Sleep</span>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full w-fit uppercase tracking-wider">
+                            Priority: Recovery
+                        </div>
+</div>
+<div class="md:w-2/4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOMMENDATION</p>
+<p class="font-body-md text-body-md text-primary">Maintain regular wake cycle with high-intensity blue light exposure within 30 minutes of waking to anchor circadian rhythm.</p>
+</div>
+<div class="md:w-1/4 bg-surface-container-low rounded p-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC TO MONITOR</p>
+<p class="font-body-md text-body-md font-semibold text-primary">Working-memory neural recruitment</p>
+</div>
+</div>
+</div>
+<!-- Exercise Section -->
+<div class="glass-card rounded-lg p-inner-padding shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-col md:flex-row gap-inner-padding">
+<div class="md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">exercise</span>
+<span class="font-headline-md text-headline-md">Exercise</span>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold px-3 py-1 rounded-full w-fit uppercase tracking-wider">
+                            Priority: BDNF Production
+                        </div>
+</div>
+<div class="md:w-2/4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOMMENDATION</p>
+<p class="font-body-md text-body-md text-primary">Zone 2 aerobic exercise (45 mins, 3x weekly) followed by 10 mins of complex motor skill training (e.g., juggling or balance work).</p>
+</div>
+<div class="md:w-1/4 bg-surface-container-low rounded p-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC TO MONITOR</p>
+<p class="font-body-md text-body-md font-semibold text-primary">Hippocampal volume stability</p>
+</div>
+</div>
+</div>
+<!-- Stress Section -->
+<div class="glass-card rounded-lg p-inner-padding shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-col md:flex-row gap-inner-padding">
+<div class="md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-headline-md text-headline-md">Stress</span>
+</div>
+<div class="bg-error-container text-on-error-container text-[10px] font-bold px-3 py-1 rounded-full w-fit uppercase tracking-wider">
+                            Priority: Cortisol Buffer
+                        </div>
+</div>
+<div class="md:w-2/4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOMMENDATION</p>
+<p class="font-body-md text-body-md text-primary">Implementation of Physiological Sigh (double inhale, long exhale) during high-workload transitions to reset autonomic state.</p>
+</div>
+<div class="md:w-1/4 bg-surface-container-low rounded p-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC TO MONITOR</p>
+<p class="font-body-md text-body-md font-semibold text-primary">HRV Alpha-1 correlation</p>
+</div>
+</div>
+</div>
+<!-- Nutrition Section -->
+<div class="glass-card rounded-lg p-inner-padding shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-col md:flex-row gap-inner-padding">
+<div class="md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">nutrition</span>
+<span class="font-headline-md text-headline-md">Nutrition</span>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-3 py-1 rounded-full w-fit uppercase tracking-wider">
+                            Priority: Synaptic Fuel
+                        </div>
+</div>
+<div class="md:w-2/4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOMMENDATION</p>
+<p class="font-body-md text-body-md text-primary">Increase Omega-3 EPA/DHA intake to 3g daily. Prioritize polyphenols via dark berries to mitigate oxidative neural stress.</p>
+</div>
+<div class="md:w-1/4 bg-surface-container-low rounded p-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC TO MONITOR</p>
+<p class="font-body-md text-body-md font-semibold text-primary">Neural processing speed (ms)</p>
+</div>
+</div>
+</div>
+<!-- Cognitive Training -->
+<div class="glass-card rounded-lg p-inner-padding shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-col md:flex-row gap-inner-padding">
+<div class="md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-headline-md text-headline-md">Cognition</span>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full w-fit uppercase tracking-wider">
+                            Priority: Executive Flow
+                        </div>
+</div>
+<div class="md:w-2/4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOMMENDATION</p>
+<p class="font-body-md text-body-md text-primary">Engagement in Dual N-Back training (20 mins daily) to strengthen fluid intelligence and executive inhibitory control.</p>
+</div>
+<div class="md:w-1/4 bg-surface-container-low rounded p-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">METRIC TO MONITOR</p>
+<p class="font-body-md text-body-md font-semibold text-primary">Frontal-parietal connectivity</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Clinician Notes Section -->
+<section class="mt-section-margin">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">edit_note</span>
+<h2 class="font-display-lg text-headline-md text-primary">Clinician Notes</h2>
+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">PRIVATE CLINICAL RECORD</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-lg overflow-hidden">
+<div class="bg-surface-container py-3 px-inner-padding flex justify-between items-center border-b border-outline-variant">
+<div class="flex gap-4">
+<div class="w-3 h-3 rounded-full bg-error/20 border border-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/20 border border-secondary/40"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary-fixed-dim/20 border border-tertiary-fixed-dim/40"></div>
+</div>
+<span class="font-label-caps text-[11px] text-outline">REPORT ID: #AX-8921-OPT</span>
+</div>
+<div class="p- inner-padding min-h-[400px] notebook-paper relative">
+<!-- Placeholder Text for manual input feel -->
+<div class="font-body-md text-on-surface-variant italic opacity-60 pointer-events-none select-none">
+                        Note: Observed slight tremor in fine motor tasks during mechanics phase. Recommend follow-up on catecholamine levels if HRV does not normalize within 30 days. Marcus shows high compliance potential but requires structured scheduling...
+                    </div>
+<textarea class="absolute inset-0 w-full h-full bg-transparent border-none focus:ring-0 p-inner-padding font-body-md leading-[32px] text-primary resize-none" spellcheck="false"></textarea>
+</div>
+</div>
+<div class="mt-8 flex justify-end gap-inner-padding">
+<button class="px-8 py-3 rounded-full border border-outline-variant font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant transition-all">Download PDF</button>
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-label-caps text-label-caps hover:shadow-lg active:scale-95 transition-all">Finalize &amp; Lock Report</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface-dim full-width py-section-margin mt-section-margin">
+<div class="max-w-[1040px] mx-auto px-container-padding flex flex-col items-center text-center gap-4">
+<div class="font-headline-md text-primary">ReCOGnAIze</div>
+<div class="flex flex-wrap justify-center gap-6 mb-4">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Clinical Disclaimer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Data Privacy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Methodology</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">Support</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 ReCOGnAIze Brain Performance. Clinical Report - For professional use only.</p>
+</div>
+</footer>
+</main>
+</div>
+<script>
+        // Simple micro-interaction for the notebook lines
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', (e) => {
+            // Placeholder logic could go here
+            if(textarea.value.length > 0) {
+                textarea.previousElementSibling.style.opacity = '0';
+            } else {
+                textarea.previousElementSibling.style.opacity = '0.6';
+            }
+        });
+
+        // Floating shadow effect for cards on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom >= 0;
+                if(isVisible) {
+                    const shift = Math.min(10, Math.max(0, (window.innerHeight - rect.top) / 50));
+                    card.style.transform = `translateY(-${shift}px)`;
+                }
+            });
+        });
+    </script>
+</body></html>
