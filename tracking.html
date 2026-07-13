@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tracking Your Progress - ReCOGnAIze</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "surface": "#f7f9fb",
+                        "secondary": "#4648d4",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#62fae3",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-container": "#009485",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#00201c",
+                        "primary": "#000000",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#07006c",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201c",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6063ee",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary": "#ffffff",
+                        "outline": "#76777d",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "80px",
+                        "container-padding": "40px",
+                        "inner-padding": "32px",
+                        "unit": "8px",
+                        "card-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "display-lg-mobile": ["Manrope"],
+                        "stat-value": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "stat-value": ["32px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glow-line { filter: drop-shadow(0 0 8px rgba(70, 72, 212, 0.4)); }
+        .glass-card { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.7); }
+        .radial-progress { transform: rotate(-90deg); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-container-padding py-unit max-w-[1040px] mx-auto">
+<a class="font-display-lg text-headline-md tracking-tighter text-primary dark:text-inverse-primary" href="index.html">ReCOGnAIze</a>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-primary">Marcus Chen</span>
+<span class="font-body-md text-body-md text-on-surface-variant">#AX-8921</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, professional portrait of a high-performance executive in his 40s. The lighting is soft and directional, typical of a high-end editorial shoot. The background is a blurred minimalist office with neutral tones. He wears a dark, tailored charcoal sweater. The overall aesthetic is calm, clear, and sophisticated, reflecting a modern wellness brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6GpSOYDQsYVTtJxkhxc0Tj5PaT-N4Hs4Jp0ifWVA7yjjZb1Nn4szNATpyglnQjhJJCSLI3OL6qcvypx2c_CREzI-QWg3UIQ2RnTlHd9wHsxphT5Gx5AOGJA6uM2vqx3xD4gr_JqcBm28Qb2EBXLFZWG6jEtt_cqoF0IsNAg1F_8V82DqssrmwkoKoUo_cPjXZDm4MRp6Pwzwsz9aAwlTjUBpHnSLtdSIgo6m2StivuvGFsWp8F5CAORc5urSTQ6bucBD22DL0yTxG"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-[1040px] mx-auto min-h-screen relative">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] sticky top-16 py-inner-padding px-4 gap-unit w-64 bg-surface-container-low dark:bg-inverse-surface">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="summary.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Summary</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="tasks.html">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="response.html">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-caps text-label-caps">Response</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="mechanics.html">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps">Mechanics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="strategy.html">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-caps text-label-caps">Strategy</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="meaning.html">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-caps text-label-caps">Meaning</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="plan.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-caps text-label-caps">Plan</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-fixed dark:bg-secondary text-on-secondary-fixed dark:text-on-secondary rounded-lg px-4 py-3" href="tracking.html">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-caps text-label-caps">Tracking</span>
+</a>
+</nav>
+<div class="mt-auto pt-inner-padding">
+<button class="w-full py-4 px-6 bg-primary text-on-primary font-label-caps text-label-caps rounded-lg hover:opacity-90 transition-all">Schedule Review</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 px-container-padding py-inner-padding">
+<!-- Section Header -->
+<section class="mb-section-margin animate-fade-in">
+<p class="font-label-caps text-label-caps text-on-primary-container mb-4">LONGITUDINAL ANALYSIS</p>
+<h1 class="font-display-lg text-display-lg text-primary mb-6">Tracking Your Progress</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Performance is a journey, not a snapshot. Today we establish your neurological baseline, moving away from generic population data to focus exclusively on your unique cognitive evolution.
+                </p>
+</section>
+<!-- Progress Visualization Grid -->
+<div class="grid grid-cols-12 gap-card-gap mb-section-margin">
+<!-- Main Trend Chart Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-inner-padding rounded-lg shadow-sm relative overflow-hidden flex flex-col h-[480px]">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Longitudinal Baseline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Cognitive Efficiency Index (CEI)</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Today's Assessment</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant border-dashed border"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Future Projection</span>
+</div>
+</div>
+</div>
+<!-- SVG Trend Chart Area -->
+<div class="flex-1 relative mt-4">
+<svg class="w-full h-full" viewbox="0 0 800 300">
+<!-- Grid Lines -->
+<line stroke="#eceef0" stroke-width="1" x1="0" x2="800" y1="0" y2="0"></line>
+<line stroke="#eceef0" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#eceef0" stroke-width="1" x1="0" x2="800" y1="200" y2="200"></line>
+<line stroke="#eceef0" stroke-width="1" x1="0" x2="800" y1="300" y2="300"></line>
+<!-- Baseline Path -->
+<path class="glow-line" d="M 0 240 Q 100 230 200 245 T 400 220" fill="none" stroke="#4648d4" stroke-width="2.5"></path>
+<!-- Future Projection Path (Dashed) -->
+<path d="M 400 220 Q 500 200 600 180 T 800 150" fill="none" stroke="#c6c6cd" stroke-dasharray="8,4" stroke-width="2"></path>
+<!-- Current Indicator -->
+<circle cx="400" cy="220" fill="#4648d4" r="6"></circle>
+<circle class="animate-ping" cx="400" cy="220" fill="none" r="12" stroke="#4648d4" stroke-width="1" style="animation-duration: 3s"></circle>
+<!-- Area Shade -->
+<path d="M 0 300 L 0 240 Q 100 230 200 245 T 400 220 L 400 300 Z" fill="url(#gradient-today)" opacity="0.1"></path>
+</svg>
+<defs>
+<lineargradient id="gradient-today" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4648d4"></stop>
+<stop offset="100%" stop-color="#4648d4" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Axis Labels -->
+<div class="absolute bottom-0 left-0 right-0 flex justify-between px-2 pt-4">
+<span class="font-label-caps text-label-caps text-outline">Q1-2024</span>
+<span class="font-label-caps text-label-caps text-secondary font-bold">TODAY (OCT 12)</span>
+<span class="font-label-caps text-label-caps text-outline">Q4-2024 (EST)</span>
+</div>
+</div>
+</div>
+<!-- Score Ring Rail -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-card-gap">
+<!-- Current Score Ring -->
+<div class="bg-surface-container-low p-inner-padding rounded-lg flex flex-col items-center justify-center text-center">
+<div class="relative w-40 h-40 mb-4">
+<svg class="w-full h-full radial-progress" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#e0e3e5" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="#4648d4" stroke-dasharray="282.7" stroke-dashoffset="70.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-stat-value text-stat-value text-primary">75</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">CEI</span>
+</div>
+</div>
+<h4 class="font-label-caps text-label-caps text-primary mb-2">BASELINE ESTABLISHED</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Optimization phase begins.</p>
+</div>
+<!-- Comparison Pulse -->
+<div class="bg-white p-6 rounded-lg border border-surface-container shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">Next Evaluation</span>
+<span class="font-headline-md text-headline-md text-primary">Dec 14, 2024</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Recommended 60-day interval to measure synaptic plasticity changes.</p>
+</div>
+</div>
+</div>
+<!-- Bento Metrics Tracking -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap mb-section-margin">
+<div class="bg-surface p-inner-padding rounded-lg border border-surface-container-high transition-transform hover:scale-[1.02]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="bolt">bolt</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">COGNITIVE PERFORMANCE</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-stat-value text-stat-value text-primary">82</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 82%"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">Current executive function stability.</p>
+</div>
+<div class="bg-surface p-inner-padding rounded-lg border border-surface-container-high transition-transform hover:scale-[1.02]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">NEURAL RECRUITMENT</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-stat-value text-stat-value text-primary">68</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 68%"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">Efficiency of cross-hemisphere activation.</p>
+</div>
+<div class="bg-surface p-inner-padding rounded-lg border border-surface-container-high transition-transform hover:scale-[1.02]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="waves">waves</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">BRAIN RESPONSE PATTERN</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-stat-value text-stat-value text-primary">Stable</span>
+</div>
+<div class="flex gap-1 h-8 items-end">
+<div class="w-1 bg-secondary opacity-30 h-3 rounded-full"></div>
+<div class="w-1 bg-secondary opacity-50 h-5 rounded-full"></div>
+<div class="w-1 bg-secondary h-8 rounded-full"></div>
+<div class="w-1 bg-secondary opacity-60 h-4 rounded-full"></div>
+<div class="w-1 bg-secondary opacity-80 h-6 rounded-full"></div>
+<div class="w-1 bg-secondary h-7 rounded-full"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">Consistency across spectral bands.</p>
+</div>
+</div>
+<!-- Clinical Progress Notes Section -->
+<section class="bg-primary-container text-on-primary-container p-inner-padding rounded-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-inner-padding opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="content_paste_search">content_paste_search</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="history_edu">history_edu</span>
+</div>
+<h2 class="font-headline-md text-headline-md">Clinical Progress Summary</h2>
+</div>
+<div class="grid md:grid-cols-2 gap-inner-padding">
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-primary-fixed-dim">DOCTOR'S INITIAL OBSERVATION</h4>
+<p class="font-body-lg text-body-lg text-white/90 italic">
+                                "Marcus shows exceptional baseline recruitment in the prefrontal cortex during high-load tasks. Initial data suggests a strong foundation for rapid neuro-optimization. No significant deviations noted."
+                            </p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-label-caps text-primary-fixed-dim">KEY TRACKING OBJECTIVES</h4>
+<ul class="space-y-2">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Sustained focus during 90-minute neural peaks.</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md">Recovery rate post-cognitive fatigue simulation.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface-dim full-width py-section-margin mt-section-margin">
+<div class="max-w-[1040px] mx-auto px-container-padding flex flex-col items-center text-center gap-4">
+<div class="font-headline-md text-primary">ReCOGnAIze</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">© 2024 ReCOGnAIze Brain Performance. Clinical Report - For professional use only. Data processed via encrypted neural engine protocol.</p>
+<div class="flex flex-wrap justify-center gap-6 mt-4">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Clinical Disclaimer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Data Privacy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Methodology</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-xl flex justify-around py-3 px-2 z-50 border-t border-surface-container">
+<a class="flex flex-col items-center text-on-surface-variant" href="summary.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-label-caps">Summary</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="mechanics.html">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-label-caps">Brain</span>
+</a>
+<a class="flex flex-col items-center text-secondary" href="tracking.html">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="text-[10px] font-label-caps">Tracking</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="plan.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-label-caps">Profile</span>
+</a>
+</nav>
+</body></html>

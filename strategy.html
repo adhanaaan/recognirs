@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brain Strategy | ReCOGnAIze</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "surface": "#f7f9fb",
+                        "secondary": "#4648d4",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#62fae3",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-container": "#009485",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#00201c",
+                        "primary": "#000000",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#07006c",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201c",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6063ee",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary": "#ffffff",
+                        "outline": "#76777d",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "80px",
+                        "container-padding": "40px",
+                        "inner-padding": "32px",
+                        "unit": "8px",
+                        "card-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "display-lg-mobile": ["Manrope"],
+                        "stat-value": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "stat-value": ["32px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.04);
+        }
+        .neural-gradient {
+            background: linear-gradient(135deg, #4648d4 0%, #3cddc7 100%);
+        }
+        .matrix-bg {
+            background-image: radial-gradient(circle at 1px 1px, #e0e3e5 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Side Navigation Shell (The Anchor) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-inverse-surface py-inner-padding px-4 gap-unit border-r border-outline-variant/20 z-50">
+<div class="mb-10 px-4">
+<a class="font-display-lg text-headline-md text-primary tracking-tighter" href="index.html">ReCOGnAIze</a>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<!-- Active state determined as 'Strategy' for this page -->
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="summary.html">
+<span class="material-symbols-outlined group-hover:text-secondary">analytics</span>
+<span class="font-label-caps text-label-caps">Summary</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="tasks.html">
+<span class="material-symbols-outlined group-hover:text-secondary">assignment</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="response.html">
+<span class="material-symbols-outlined group-hover:text-secondary">timer</span>
+<span class="font-label-caps text-label-caps">Response</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="mechanics.html">
+<span class="material-symbols-outlined group-hover:text-secondary">psychology</span>
+<span class="font-label-caps text-label-caps">Mechanics</span>
+</a>
+<!-- Active Item: Strategy -->
+<a class="flex items-center gap-4 bg-secondary-fixed dark:bg-secondary text-on-secondary-fixed dark:text-on-secondary rounded-lg px-4 py-3 shadow-sm scale-[1.02]" href="strategy.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-caps text-label-caps">Strategy</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="meaning.html">
+<span class="material-symbols-outlined group-hover:text-secondary">lightbulb</span>
+<span class="font-label-caps text-label-caps">Meaning</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="plan.html">
+<span class="material-symbols-outlined group-hover:text-secondary">calendar_today</span>
+<span class="font-label-caps text-label-caps">Plan</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="tracking.html">
+<span class="material-symbols-outlined group-hover:text-secondary">monitoring</span>
+<span class="font-label-caps text-label-caps">Tracking</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of Marcus Chen, a clean-cut modern executive with a friendly, intelligent expression. The lighting is soft and cinematic, following a premium lifestyle aesthetic with a neutral, high-end studio background in soft grey and blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIsfOvR-IoPCrLpuGXMFTN4WBafaZxHizTBXXin3izEqSAxN1CuGIGLdvFOMbXMKPa2u7ydscWe9EzmVYf-Ub9JUMBlY8DSkmgSQ77lzMk3YtMALb1_-Kqa8DYZ1tNr8-EvNdODSSz3tFa-ukSkfeU-laVaqg_Q7G0pUFJ7lLPg7Msivta0Al2UO7uq_WXdiMQeljbVvtDIgr7HHx-T4hHDGFejYIqm3hLBss74Hzy9myhpy_7sdY0k8PmGmYkpguKVJpZjdoztroK"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[11px] text-on-surface">Marcus Chen</span>
+<span class="text-[10px] text-on-surface-variant">ID: #AX-8921</span>
+</div>
+</div>
+<button class="w-full mt-4 py-3 px-4 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:bg-secondary transition-all active:scale-95">
+                Schedule Review
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow ml-0 lg:ml-64 transition-all duration-300">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl shadow-sm">
+<div class="max-w-[1040px] mx-auto px-container-padding py-unit flex justify-between items-center">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Brain Strategy</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-4">
+<span class="font-label-caps text-label-caps text-secondary border-b-2 border-secondary pb-1">Efficiency</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors cursor-pointer pb-1">Cognitive Reserve</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors cursor-pointer pb-1">Adaptability</span>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Marcus Chen</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="max-w-[1040px] mx-auto px-container-padding pb-section-margin">
+<!-- Hero Story Header -->
+<section class="mt-section-margin mb-card-gap">
+<div class="flex flex-col gap-4 max-w-2xl">
+<span class="font-label-caps text-label-caps text-secondary">METRIC FOCUS: COGNITIVE VO2MAX</span>
+<h2 class="font-display-lg text-display-lg text-primary">How Your Brain Solved Today's Challenges</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Your efficiency score measures the neural resources required to maintain peak performance. Much like a VO2max for physical fitness, this reveals your brain's ability to absorb increasing complexity without compromising output quality.
+                    </p>
+</div>
+</section>
+<!-- Main Interactive Mapping (Bento Layout) -->
+<div class="grid grid-cols-12 gap-card-gap">
+<!-- The Primary 2-Axis Visual (8 Columns) -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-lg p-inner-padding relative overflow-hidden h-[540px] flex flex-col">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Efficiency Matrix</h3>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Observed Neural Recruitment vs. Task Demand</span>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-[10px]">Your Trail</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="font-label-caps text-[10px]">Optimal Range</span>
+</div>
+</div>
+</div>
+<!-- The Matrix Visual -->
+<div class="flex-grow relative border-l border-b border-outline-variant/40 matrix-bg ml-10 mb-10">
+<!-- Y-Axis Label -->
+<div class="absolute -left-12 top-1/2 -rotate-90 origin-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">NEURAL RECRUITMENT (COST)</span>
+</div>
+<!-- X-Axis Label -->
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2">
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">TASK DEMAND (COMPLEXITY)</span>
+</div>
+<!-- Grid Markers -->
+<div class="absolute left-4 bottom-4 font-label-caps text-[9px] text-outline">Low</div>
+<div class="absolute right-4 bottom-4 font-label-caps text-[9px] text-outline">Extreme</div>
+<div class="absolute left-4 top-4 font-label-caps text-[9px] text-outline">High Activity</div>
+<!-- Data Visualization SVG Overlay -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" viewbox="0 0 600 400">
+<!-- Optimal Path Gradient Shadow -->
+<path d="M 0 380 Q 300 200 600 20" fill="none" stroke="rgba(0,0,0,0.03)" stroke-linecap="round" stroke-width="60"></path>
+<!-- User Performance Line (Ultra-thin Premium Line) -->
+<path class="drop-shadow-[0_0_8px_rgba(70,72,212,0.4)]" d="M 50 350 C 150 340, 250 280, 400 250 S 550 150, 580 80" fill="none" id="performance-path" stroke="#4648d4" stroke-width="2"></path>
+<!-- Dynamic Nodes -->
+<circle cx="50" cy="350" fill="#4648d4" r="4"></circle>
+<circle class="active-dot" cx="400" cy="250" fill="#4648d4" r="6"></circle>
+<circle cx="580" cy="80" fill="#4648d4" r="4"></circle>
+<!-- Narrative Annotation Markers -->
+<g transform="translate(180, 220)">
+<rect class="shadow-sm" fill="white" height="40" rx="8" width="180"></rect>
+<text class="font-label-caps text-[9px] fill-on-surface-variant" style="font-size: 9px; font-weight: 700; font-family: Manrope;" x="10" y="24">EFFICIENCY PEAK: STABLE LOAD</text>
+</g>
+</svg>
+<!-- Insight Overlays (HTML for better styling) -->
+<div class="absolute top-[20%] right-[10%] max-w-[180px] p-3 bg-primary text-on-primary rounded-lg shadow-xl animate-fade-in">
+<p class="font-label-caps text-[9px] leading-relaxed">
+                                Greater recruitment observed as complexity increased. High adaptability shown.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Secondary Insights (The Doctor's Note) (4 Columns) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-card-gap">
+<!-- Stat Card 1 -->
+<div class="glass-card rounded-lg p-inner-padding">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">NEURAL EFFICIENCY</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-stat-value text-stat-value text-primary">88%</span>
+<span class="font-label-caps text-[10px] text-tertiary-fixed-variant">+4% vs baseline</span>
+</div>
+<p class="mt-4 font-body-md text-[14px] text-on-surface-variant leading-relaxed">
+                            Performance remained stable despite increasing recruitment. Your brain is successfully utilizing compensatory strategies.
+                        </p>
+</div>
+<!-- Stat Card 2 (Adaptability) -->
+<div class="glass-card rounded-lg p-inner-padding bg-secondary-fixed/30 border-secondary/10">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary">waves</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">FLUID ADAPTABILITY</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-stat-value text-stat-value text-primary">High</span>
+</div>
+<p class="mt-4 font-body-md text-[14px] text-on-surface-variant leading-relaxed">
+                            You transitions between low and high demand tasks with minimal latency. No significant "neural hangover" detected.
+                        </p>
+</div>
+<!-- The Professional Perspective -->
+<div class="flex-grow bg-surface-container-low rounded-lg p-inner-padding border border-outline-variant/10">
+<span class="font-label-caps text-[10px] text-secondary mb-4 block">CLINICAL CONTEXT</span>
+<h4 class="font-headline-md text-[18px] text-primary mb-3">Compensatory Recruitment</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant italic mb-6">
+                            "Marcus is showing an 'Elastic' response profile. As task difficulty spikes, he activates latent neural networks to protect accuracy—a hallmark of high cognitive reserve."
+                        </p>
+<div class="flex items-center gap-3 border-t border-outline-variant/20 pt-4">
+<div class="w-8 h-8 rounded-full bg-outline-variant"></div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface">Dr. Elena Vos</p>
+<p class="text-[9px] text-on-surface-variant">Chief Medical Officer</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategy Deep Dive Section -->
+<div class="col-span-12 mt-unit">
+<h3 class="font-headline-md text-headline-md text-primary mb-8">Performance Breakdowns</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- Logic Gates Card -->
+<div class="glass-card rounded-lg p-inner-padding group hover:-translate-y-1 transition-transform cursor-default">
+<div class="w-12 h-12 rounded-full neural-gradient flex items-center justify-center mb-6 text-white shadow-lg">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MECHANIC 01</span>
+<h4 class="font-headline-md text-[20px] text-primary mt-2">Executive Filtering</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mt-4">
+                                How your brain ignores irrelevant stimuli during high-load phases.
+                            </p>
+<div class="mt-6 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[92%] transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Pattern Recognition -->
+<div class="glass-card rounded-lg p-inner-padding group hover:-translate-y-1 transition-transform cursor-default">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-6 text-white shadow-lg">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MECHANIC 02</span>
+<h4 class="font-headline-md text-[20px] text-primary mt-2">Pattern Matching</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mt-4">
+                                The speed at which your pre-frontal cortex identifies repeating data cycles.
+                            </p>
+<div class="mt-6 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[74%] transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Error Correction -->
+<div class="glass-card rounded-lg p-inner-padding group hover:-translate-y-1 transition-transform cursor-default">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim flex items-center justify-center mb-6 text-on-tertiary-fixed shadow-lg">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">MECHANIC 03</span>
+<h4 class="font-headline-md text-[20px] text-primary mt-2">Error Recovery</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mt-4">
+                                Neural latency between a mistake and the corrective action taken.
+                            </p>
+<div class="mt-6 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed w-[86%] transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="mt-section-margin pt-section-margin border-t border-outline-variant/20">
+<div class="flex flex-col items-center text-center gap-6 max-w-[800px] mx-auto">
+<span class="font-display-lg text-headline-md text-primary tracking-tighter">ReCOGnAIze</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        © 2024 ReCOGnAIze Brain Performance. Clinical Report - For professional use only.
+                    </p>
+<div class="flex gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Clinical Disclaimer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Data Privacy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Methodology</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- Navigation Shell Mobile View -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/20 px-4 py-2 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant" href="summary.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label-caps">Summary</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant" href="response.html">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-[10px] font-label-caps">Response</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-secondary" href="strategy.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="text-[10px] font-label-caps">Strategy</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant" href="plan.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-label-caps">Plan</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant" href="tracking.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction: Update cursor highlight on chart
+        const matrix = document.querySelector('.matrix-bg');
+        if (matrix) {
+            matrix.addEventListener('mousemove', (e) => {
+                const rect = matrix.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                // Optional: Dynamic visual effects on movement
+            });
+        }
+
+        // Animate progress bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.h-full.bg-secondary, .h-full.bg-primary, .h-full.bg-tertiary-fixed');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

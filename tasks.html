@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What Was Your Brain Asked To Do? | ReCOGnAIze</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "surface": "#f7f9fb",
+                        "secondary": "#4648d4",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "outline-variant": "#c6c6cd",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#62fae3",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-container": "#009485",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#00201c",
+                        "primary": "#000000",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#07006c",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201c",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#6063ee",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary": "#ffffff",
+                        "outline": "#76777d",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "80px",
+                        "container-padding": "40px",
+                        "inner-padding": "32px",
+                        "unit": "8px",
+                        "card-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "display-lg-mobile": ["Manrope"],
+                        "stat-value": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "stat-value": ["32px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            color: #191c1e;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layer-1 {
+            background: #f8fafc;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        }
+        .neural-gradient-bg {
+            background: radial-gradient(circle at top right, rgba(70, 72, 212, 0.05), transparent);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-secondary-fixed">
+<!-- Side Navigation Shell (Web) -->
+<nav class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-inverse-surface py-inner-padding px-4 gap-unit z-50">
+<div class="mb-10 px-4">
+<a class="font-display-lg text-headline-md text-primary tracking-tighter" href="index.html">ReCOGnAIze</a>
+</div>
+<!-- Active Tab: Tasks -->
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="summary.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">analytics</span>
+<span class="font-label-caps text-label-caps">Summary</span>
+</a>
+<a class="flex items-center gap-4 bg-secondary-fixed dark:bg-secondary text-on-secondary-fixed dark:text-on-secondary rounded-lg px-4 py-3 group" href="tasks.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-caps text-label-caps">Tasks</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="response.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">timer</span>
+<span class="font-label-caps text-label-caps">Response</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="mechanics.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">psychology</span>
+<span class="font-label-caps text-label-caps">Mechanics</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="strategy.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">insights</span>
+<span class="font-label-caps text-label-caps">Strategy</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="meaning.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">lightbulb</span>
+<span class="font-label-caps text-label-caps">Meaning</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="plan.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">calendar_today</span>
+<span class="font-label-caps text-label-caps">Plan</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all group" href="tracking.html">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">monitoring</span>
+<span class="font-label-caps text-label-caps">Tracking</span>
+</a>
+<div class="mt-auto pt-inner-padding border-t border-outline-variant/30">
+<div class="flex items-center gap-3 px-4 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center">
+<span class="font-label-caps text-primary">MC</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface">Marcus Chen</span>
+<span class="text-[10px] text-on-surface-variant">ID: #AX-8921</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 px-4 font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+                Schedule Review
+            </button>
+</div>
+</nav>
+<!-- Top Navigation (Mobile) -->
+<header class="lg:hidden sticky top-0 bg-surface/80 backdrop-blur-xl z-50 flex justify-between items-center w-full px-container-padding py-unit shadow-sm">
+<a class="font-display-lg text-headline-md tracking-tighter text-primary" href="index.html">ReCOGnAIze</a>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 min-h-screen neural-gradient-bg">
+<div class="max-w-[1040px] mx-auto px-container-padding py-section-margin">
+<!-- Section Header -->
+<header class="mb-section-margin max-w-3xl">
+<span class="font-label-caps text-label-caps text-secondary tracking-widest block mb-4 uppercase">Assessment Methodology</span>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6">What Was Your Brain Asked To Do?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    To accurately map your cognitive landscape, the ReCOGnAIze scan utilizes four scientifically validated tasks. These are not games; they are clinical probes designed to stress-test specific neural pathways and translate performance into real-world functional insights.
+                </p>
+</header>
+<!-- Bento Grid for Tasks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Task 1: Symbol Matching -->
+<div class="tonal-layer-1 rounded-lg p-inner-padding group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div class="p-4 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-3xl">analytics</span>
+</div>
+<span class="font-label-caps text-[10px] bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full">TASK 01</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Symbol Matching</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Domain:</span>
+<span class="font-label-caps text-label-caps text-primary">Perceptual Speed</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Rapidly identifying patterns under time pressure. This task measures how quickly your brain processes visual information and executes a response.
+                    </p>
+<div class="pt-6 border-t border-outline-variant/20">
+<span class="font-label-caps text-[10px] text-on-surface-variant block mb-1 uppercase opacity-60">Everyday Ability</span>
+<p class="font-body-md text-on-surface font-semibold italic">"Scanning a crowded departures board to find your flight gate."</p>
+</div>
+</div>
+<!-- Task 2: Trail Making -->
+<div class="tonal-layer-1 rounded-lg p-inner-padding group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div class="p-4 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-3xl">alt_route</span>
+</div>
+<span class="font-label-caps text-[10px] bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full">TASK 02</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Trail Making</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Domain:</span>
+<span class="font-label-caps text-label-caps text-primary">Executive Function</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Switching between complex rules while maintaining speed. It evaluates cognitive flexibility and the ability to manage competing logical streams.
+                    </p>
+<div class="pt-6 border-t border-outline-variant/20">
+<span class="font-label-caps text-[10px] text-on-surface-variant block mb-1 uppercase opacity-60">Everyday Ability</span>
+<p class="font-body-md text-on-surface font-semibold italic">"Navigating a complex detour while following GPS instructions."</p>
+</div>
+</div>
+<!-- Task 3: Airplane Go/No-Go -->
+<div class="tonal-layer-1 rounded-lg p-inner-padding group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div class="p-4 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-3xl">flight_takeoff</span>
+</div>
+<span class="font-label-caps text-[10px] bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full">TASK 03</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Airplane Go/No-Go</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Domain:</span>
+<span class="font-label-caps text-label-caps text-primary">Inhibitory Control</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Resisting impulsive reactions when presented with "distractor" stimuli. This maps the strength of your brain's "brakes" in high-speed environments.
+                    </p>
+<div class="pt-6 border-t border-outline-variant/20">
+<span class="font-label-caps text-[10px] text-on-surface-variant block mb-1 uppercase opacity-60">Everyday Ability</span>
+<p class="font-body-md text-on-surface font-semibold italic">"Stopping yourself from clicking a misleading link in an urgent email."</p>
+</div>
+</div>
+<!-- Task 4: Grocery Shopping -->
+<div class="tonal-layer-1 rounded-lg p-inner-padding group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-8">
+<div class="p-4 bg-white rounded-lg shadow-sm group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-3xl">shopping_basket</span>
+</div>
+<span class="font-label-caps text-[10px] bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full">TASK 04</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Grocery Shopping</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Domain:</span>
+<span class="font-label-caps text-label-caps text-primary">Working Memory</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Holding and manipulating information over short periods. This tests the "mental scratchpad" used to solve multi-step problems in real-time.
+                    </p>
+<div class="pt-6 border-t border-outline-variant/20">
+<span class="font-label-caps text-[10px] text-on-surface-variant block mb-1 uppercase opacity-60">Everyday Ability</span>
+<p class="font-body-md text-on-surface font-semibold italic">"Recalling three specific items your partner asked for mid-conversation."</p>
+</div>
+</div>
+</div>
+<!-- Contextual Illustration/Shader -->
+<div class="mt-section-margin relative h-[400px] w-full rounded-xl overflow-hidden tonal-layer-1">
+
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-container-padding">
+<h2 class="font-display-lg text-headline-md mb-4">Neural Data Mapping</h2>
+<p class="font-body-lg text-body-lg max-w-xl text-on-surface-variant">
+                        Each interaction you performed during these tasks was recorded at millisecond precision, generating over 14,000 data points for this report.
+                    </p>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="full-width py-section-margin mt-section-margin border-t border-outline-variant/30">
+<div class="max-w-[1040px] mx-auto px-container-padding flex flex-col items-center text-center gap-6">
+<span class="font-display-lg text-headline-md text-primary tracking-tighter">ReCOGnAIze</span>
+<p class="font-body-md text-on-surface-variant max-w-2xl">
+                        © 2024 ReCOGnAIze Brain Performance. Clinical Report - For professional use only.
+                    </p>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Clinical Disclaimer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Data Privacy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Methodology</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-xl flex justify-around items-center py-3 px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="summary.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label-caps">Summary</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="tasks.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="text-[10px] font-label-caps">Tasks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="response.html">
+<span class="material-symbols-outlined">timer</span>
+<span class="text-[10px] font-label-caps">Response</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="mechanics.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px] font-label-caps">Brain</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Card Hover Parallax Effect
+        document.querySelectorAll('.tonal-layer-1').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+            });
+        });
+    </script>
+</body></html>
