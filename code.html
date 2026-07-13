@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cognitive Efficiency Matrix | ReCOGnAIze</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dae2fd",
+                    "secondary": "#4648d4",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "tertiary-fixed": "#62fae3",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary-fixed": "#131b2e",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#45464d",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-fixed": "#e1e0ff",
+                    "surface-bright": "#f7f9fb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#3cddc7",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary-container": "#fffbff",
+                    "primary": "#000000",
+                    "on-tertiary-fixed": "#00201c",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb",
+                    "surface-tint": "#565e74",
+                    "on-background": "#191c1e",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-tertiary-container": "#009485",
+                    "secondary-container": "#6063ee",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "background": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed": "#07006c",
+                    "tertiary-container": "#00201c",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "section-margin": "80px",
+                    "inner-padding": "32px",
+                    "card-gap": "24px",
+                    "container-padding": "40px"
+            },
+            "fontFamily": {
+                    "stat-value": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"]
+            },
+            "fontSize": {
+                    "stat-value": ["32px", {"lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Manrope', sans-serif;
+            color: #191c1e;
+            -webkit-font-smoothing: antialiased;
+        }
+        .matrix-grid {
+            background-image: radial-gradient(#e0e3e5 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .neuro-gradient {
+            background: linear-gradient(135deg, #4648d4 0%, #000000 100%);
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        .pulse-effect {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        .matrix-dot {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-background">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm opacity-4 h-20">
+<div class="flex justify-between items-center px-container-padding py-unit h-full max-w-[1040px] mx-auto">
+<div class="font-display-lg text-display-lg tracking-tighter text-primary">ReCOGnAIze</div>
+<div class="flex gap-6 items-center">
+<div class="text-on-surface-variant text-body-md">Patient: Marcus Chen</div>
+<div class="bg-primary text-on-primary px-4 py-1 rounded-full text-label-caps">ID: #AX-8921</div>
+</div>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-surface-container-highest flex flex-col py-inner-padding space-y-4 shadow-xl z-40 hidden md:flex">
+<div class="px-6 pb-8 border-b border-outline-variant/20">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Neuro-Analytics</h2>
+<p class="text-on-surface-variant opacity-70 text-label-caps">V4.2.0 Clinical Engine</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-2">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-caps">Cover</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-caps">Executive Summary</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span class="text-label-caps">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-caps">Task Breakdown</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-label-caps">Networks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-caps">Strategy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-fixed-variant font-bold bg-secondary-fixed rounded-r-full" href="#">
+<span class="material-symbols-outlined">energy_savings_leaf</span>
+<span class="text-label-caps">Efficiency</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-label-caps">Maps</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-label-caps">Trends</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-caps">Action Plan</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-32 pb-20 px-container-padding min-h-screen">
+<div class="max-w-[1040px] mx-auto">
+<!-- Story Header -->
+<header class="mb-section-margin">
+<span class="text-label-caps text-secondary tracking-[0.2em] uppercase block mb-4">Neural Resource Allocation</span>
+<h1 class="font-display-lg text-display-lg mb-6">Efficiency Matrix</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Cognitive Efficiency describes the relationship between measured cognitive performance and observed neural recruitment during today’s assessment. This visualization highlights how effectively your brain utilizes its neural resources to meet task demands.
+                </p>
+</header>
+<!-- Matrix Visualization Section -->
+<section class="grid grid-cols-12 gap-card-gap items-start">
+<!-- The Matrix Card (8 Columns) -->
+<div class="col-span-12 lg:col-span-8 bg-white rounded-lg p-inner-padding shadow-sm border border-surface-container-high relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 opacity-10 pointer-events-none">
+</div>
+<div class="flex justify-between items-center mb-12">
+<div>
+<h3 class="font-headline-md text-headline-md">Processing Economy</h3>
+<p class="text-label-caps text-on-surface-variant">Real-time recruitment map</p>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-secondary-fixed rounded-full">
+<span class="w-2 h-2 bg-secondary rounded-full pulse-effect"></span>
+<span class="text-label-caps text-on-secondary-fixed-variant">Optimal Efficiency Path</span>
+</div>
+</div>
+<!-- Matrix Container -->
+<div class="relative w-full aspect-square matrix-grid border-l-2 border-b-2 border-outline-variant flex flex-col justify-between">
+<!-- Y-Axis Label -->
+<div class="absolute -left-12 top-1/2 -translate-y-1/2 -rotate-90 text-label-caps text-on-surface-variant whitespace-nowrap">
+                            Neural Recruitment (Activity Level)
+                        </div>
+<!-- X-Axis Label -->
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-label-caps text-on-surface-variant">
+                            Performance (Measured Accuracy/Speed)
+                        </div>
+<!-- Quadrant Labels -->
+<div class="grid grid-cols-2 grid-rows-2 w-full h-full relative">
+<!-- Top Left: Greater Neural Recruitment -->
+<div class="p-6 border-r border-b border-surface-container-high/50 flex flex-col justify-start items-start">
+<span class="text-label-caps bg-surface-container p-2 rounded text-on-surface-variant">Greater Neural Recruitment</span>
+</div>
+<!-- Top Right: Higher Cognitive Demand -->
+<div class="p-6 border-b border-surface-container-high/50 flex flex-col justify-start items-end">
+<span class="text-label-caps bg-surface-container p-2 rounded text-on-surface-variant text-right">Higher Cognitive Demand</span>
+</div>
+<!-- Bottom Left: Reduced Engagement -->
+<div class="p-6 border-r border-surface-container-high/50 flex flex-col justify-end items-start">
+<span class="text-label-caps bg-surface-container p-2 rounded text-on-surface-variant">Reduced Engagement</span>
+</div>
+<!-- Bottom Right: Efficient Processing -->
+<div class="p-6 flex flex-col justify-end items-end">
+<span class="text-label-caps bg-secondary-fixed p-2 rounded text-secondary font-bold">Efficient Processing</span>
+</div>
+<!-- The Data Point -->
+<div class="absolute w-full h-full pointer-events-none">
+<!-- Positioned for high performance, low-to-mid recruitment -->
+<div class="matrix-dot absolute bottom-[35%] right-[25%] -translate-x-1/2 translate-y-1/2 z-10">
+<div class="relative flex items-center justify-center">
+<div class="w-16 h-16 bg-secondary/10 rounded-full animate-ping absolute"></div>
+<div class="w-8 h-8 bg-secondary rounded-full shadow-lg border-4 border-white flex items-center justify-center">
+<span class="w-2 h-2 bg-white rounded-full"></span>
+</div>
+<div class="absolute top-10 left-10 glass-panel border border-outline-variant/30 p-4 rounded-lg shadow-xl w-48 pointer-events-auto">
+<p class="text-label-caps text-secondary mb-1">Today's Assessment</p>
+<p class="font-headline-md text-headline-md">Efficient</p>
+<p class="text-body-md text-on-surface-variant leading-tight mt-2">Optimal output relative to metabolic activity.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Trend Line -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+<path d="M 0,400 Q 200,380 400,300 T 800,150" fill="none" opacity="0.3" stroke="url(#lineGradient)" stroke-dasharray="8 4" stroke-width="2"></path>
+<defs>
+<lineargradient id="lineGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#45464d"></stop>
+<stop offset="100%" stop-color="#4648d4"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Rail: The Doctor's Note (4 Columns) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-card-gap">
+<div class="bg-surface-container-low rounded-lg p-inner-padding border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h4 class="font-headline-md text-headline-md">Narrative Insight</h4>
+</div>
+<p class="text-body-md text-on-surface-variant mb-6 italic">
+                            "Marcus, your results indicate a high degree of cognitive economy. You are achieving peak performance scores while maintaining a relatively low metabolic 'cost' in the pre-frontal cortex."
+                        </p>
+<div class="space-y-4">
+<div class="p-4 bg-white rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant mt-1">check_circle</span>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-1">Key Strength</p>
+<p class="font-bold text-on-surface">Resource Elasticity</p>
+</div>
+</div>
+<div class="p-4 bg-white rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant mt-1">bolt</span>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-1">Observation</p>
+<p class="font-bold text-on-surface">Rapid Network Switching</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary text-on-primary rounded-lg p-inner-padding shadow-xl relative overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+</div>
+<div class="relative z-10">
+<h4 class="text-label-caps text-white/70 mb-2">Efficiency Rating</h4>
+<p class="text-body-md opacity-80">Your neural efficiency profile indicates performance in the top 5th percentile within your demographic cohort.</p>
+<button class="mt-8 w-full py-4 bg-white text-primary rounded-full font-bold flex items-center justify-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="text-label-caps">Download Full Methodology</span>
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Insight Grid -->
+<section class="mt-section-margin grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<div class="bg-white p-inner-padding rounded-lg shadow-sm border border-surface-container-high">
+<div class="mb-4 w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">memory</span>
+</div>
+<h5 class="font-headline-md text-headline-md mb-2">Metabolic Cost</h5>
+<p class="text-body-md text-on-surface-variant">Low glucose utilization in key hubs suggests mature, pruned neural pathways.</p>
+</div>
+<div class="bg-white p-inner-padding rounded-lg shadow-sm border border-surface-container-high">
+<div class="mb-4 w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">waves</span>
+</div>
+<h5 class="font-headline-md text-headline-md mb-2">Signal Stability</h5>
+<p class="text-body-md text-on-surface-variant">High signal-to-noise ratio during complex task switching phases.</p>
+</div>
+<div class="bg-white p-inner-padding rounded-lg shadow-sm border border-surface-container-high">
+<div class="mb-4 w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<h5 class="font-headline-md text-headline-md mb-2">Recovery Curve</h5>
+<p class="text-body-md text-on-surface-variant">Baseline neuro-signatures returned within 180 seconds post-testing.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-margin bg-white dark:bg-surface-dim border-t border-surface-container-high dark:border-outline-variant/20">
+<div class="max-w-[1040px] mx-auto px-container-padding flex flex-col gap-4 text-center items-center">
+<div class="font-label-caps text-label-caps font-bold text-primary">ReCOGnAIze Health</div>
+<p class="text-body-md text-on-surface-variant dark:text-outline-variant max-w-2xl">
+                © 2024 ReCOGnAIze Health. Confidential Clinical Assessment. Not for diagnostic use without physician review. Performance data is baseline relative to individual longitudinal history.
+            </p>
+<div class="flex gap-8 mt-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-body-md" href="#">Technical Methodology</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-body-md" href="#">Contact Specialist</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for the matrix dot
+        document.addEventListener('DOMContentLoaded', () => {
+            const dot = document.querySelector('.matrix-dot');
+            if(dot) {
+                setTimeout(() => {
+                    dot.style.transform = 'translate(-50%, 50%) scale(1)';
+                    dot.style.opacity = '1';
+                }, 500);
+            }
+        });
+    </script>
+</body></html>
